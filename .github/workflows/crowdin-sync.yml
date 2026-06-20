@@ -28,7 +28,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Sync source strings to Crowdin
         if: ${{ github.event_name == 'push' || github.event.inputs.sync_mode == 'both' || github.event.inputs.sync_mode == 'upload' }}
