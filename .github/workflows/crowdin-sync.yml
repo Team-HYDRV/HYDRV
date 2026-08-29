@@ -32,7 +32,7 @@ jobs:
 
       - name: Sync source strings to Crowdin
         if: ${{ github.event_name == 'push' || github.event.inputs.sync_mode == 'both' || github.event.inputs.sync_mode == 'upload' }}
-        uses: crowdin/github-action@v2
+        uses: crowdin/github-action@v3
         with:
           upload_sources: true
           upload_translations: false
@@ -44,7 +44,7 @@ jobs:
 
       - name: Sync translated strings to Crowdin
         if: ${{ github.event_name == 'workflow_dispatch' && (github.event.inputs.sync_mode == 'both' || github.event.inputs.sync_mode == 'upload') }}
-        uses: crowdin/github-action@v2
+        uses: crowdin/github-action@v3
         with:
           upload_sources: false
           upload_translations: true
@@ -56,7 +56,7 @@ jobs:
 
       - name: Download translated strings from Crowdin
         if: ${{ github.event_name == 'workflow_dispatch' && (github.event.inputs.sync_mode == 'both' || github.event.inputs.sync_mode == 'download') }}
-        uses: crowdin/github-action@v2
+        uses: crowdin/github-action@v3
         with:
           upload_sources: false
           upload_translations: false
